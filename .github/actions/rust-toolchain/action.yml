@@ -32,7 +32,7 @@ runs:
           exit 1
         fi
         echo "channel=$channel" >> "$GITHUB_OUTPUT"
-    - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # master # zizmor: ignore[ref-version-mismatch]
+    - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # master # zizmor: ignore[ref-version-mismatch]
       with:
         toolchain: ${{ steps.channel.outputs.channel }}
         targets: ${{ inputs.targets }}

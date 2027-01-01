@@ -95,7 +95,7 @@ totp-rs          = "6"
 # The transport encoding a shared one-time-password secret arrives in. Taken directly rather than
 # through totp-rs's own wrapper, whose equality operator unwraps a decode and whose `Display` renders
 # the key.
-base32           = "0.5"
+base32           = "1.0"
 # The fallback secret store's key derivation and its seal, gated to apogee-secrets. Foundation
 # cryptography used like a standard library, same RustCrypto generation as sha1/sha2/md-5 above.
 # Default features are off on both: the AEAD's random-nonce adapter is unused, and argon2's `alloc`
@@ -117,7 +117,7 @@ rustix           = "1"
 # can reach the fallback secret store's directory, which is what a mode is on the other platforms.
 # Microsoft's own bindings, already resolved here under several transitive edges. Gated to
 # apogee-secrets and to `cfg(windows)`, and the sole reason that crate is `deny(unsafe_code)`.
-windows-sys      = { version = "0.61", features = ["Win32_Security_Authorization"] }
+windows-sys      = { version = "0.101", features = ["Win32_Security_Authorization"] }
 # config-backup container, gated to apogee-addons. Default features off on purpose: the `time`
 # feature makes the default write options stamp the wall clock, which would make archives
 # unreproducible.
@@ -130,7 +130,7 @@ ruzstd           = "0.9"
 rayon            = "1"
 # CLI: argument parsing and a no-echo password prompt, gated to the apogee-cli app.
 clap             = { version = "4", features = ["derive"] }
-rpassword        = "7"
+rpassword        = "8"
 # in-repo streaming test HTTP server (the download harness), gated to apogee-test-support
 hyper            = { version = "1", features = ["server", "http1"] }
 hyper-util       = { version = "0.1", features = ["tokio"] }
